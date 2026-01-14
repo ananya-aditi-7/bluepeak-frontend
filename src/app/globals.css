@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter);
+}
+
+:root {
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 248, 250, 252;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: white;
+}
+
+/* Custom Glass Utility */
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* --- THE ULTIMATE PRINT FIX --- */
+@media print {
+  @page {
+    margin: 0;
+    size: landscape;
+  }
+
+  /* 1. Kill the entire Dashboard UI */
+  html, body {
+    height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* 2. Resurrect ONLY the Certificate */
+  .printable-certificate,
+  .printable-certificate * {
+    visibility: visible !important;
+  }
+
+  /* 3. Force the Certificate to be the ONLY thing on Page 1 */
+  .printable-certificate {
+    visibility: visible !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 99999 !important;
+    background: white !important;
+  }
+
+  /* 4. Ensure no other elements leak through */
+  aside, nav, header, button, .no-print {
+    display: none !important;
+  }
+}
